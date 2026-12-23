@@ -1,0 +1,92 @@
+:root{
+  --fundo:#0f1226; --fundo2:#1a1e42; --card:#ffffff; --texto:#1c1e33; --suave:#5b5f7a;
+  --primaria:#6c3df4; --primaria2:#9b5cff; --acento:#ffb020; --verde:#0fa968; --vermelho:#e5484d;
+  --borda:#e6e6f2; --raio:18px; --sombra:0 18px 40px rgba(10,10,40,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);
+  background:radial-gradient(1000px 500px at 15% -10%,#3b2a8f 0,transparent 60%),
+             radial-gradient(900px 500px at 95% 0,#7a2a8f 0,transparent 55%),
+             linear-gradient(160deg,var(--fundo),var(--fundo2));min-height:100vh}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topo{color:#fff;padding:28px 18px 8px}
+.topo-inner{max-width:1180px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-size:44px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  width:76px;height:76px;display:grid;place-items:center;border-radius:22px}
+.topo h1{margin:0;font-size:clamp(28px,4.5vw,42px);letter-spacing:-.5px}
+.topo p{margin:4px 0 0;color:#cfd2ff}
+.badge-demo{margin-left:auto;background:rgba(255,176,32,.18);color:#ffd27a;border:1px solid rgba(255,176,32,.5);
+  padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.layout{max-width:1180px;margin:18px auto;padding:0 18px 10px;display:grid;gap:18px;
+  grid-template-columns:1fr 1fr;align-items:start}
+.card{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px}
+.card-historico{grid-column:1/-1}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card h2{margin:0;font-size:20px}
+.contador{background:#efeaff;color:var(--primaria);font-weight:700;padding:5px 11px;border-radius:999px;font-size:13px}
+.linha-adicionar{display:flex;gap:8px}
+input[type=text],input[type=number],textarea{width:100%;padding:12px 14px;border:2px solid var(--borda);
+  border-radius:12px;font-size:16px;font-family:inherit;background:#fbfbff}
+input:focus,textarea:focus{outline:none;border-color:var(--primaria2);background:#fff}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:700;border-radius:12px;padding:12px 16px;
+  font-size:15px;transition:transform .08s ease,filter .15s ease;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primario{background:linear-gradient(135deg,var(--primaria),var(--primaria2));color:#fff}
+.btn-secundario{background:#eef0ff;color:var(--primaria)}
+.btn-perigo{background:#ffecec;color:var(--vermelho)}
+.btn-pequeno{padding:8px 12px;font-size:13px}
+.btn-arquivo{display:inline-flex;align-items:center}
+.colar-lista{margin:14px 0;border:2px dashed var(--borda);border-radius:12px;padding:10px 14px}
+.colar-lista summary{cursor:pointer;font-weight:700;color:var(--primaria)}
+.colar-lista textarea{margin:10px 0;resize:vertical}
+.acoes-lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.aviso{min-height:20px;color:var(--suave);font-size:14px;margin:10px 2px 0}
+.lista-nomes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-height:340px;overflow:auto}
+.lista-nomes li{display:inline-flex;align-items:center;gap:8px;background:#f4f2ff;border:1px solid #e2dbff;
+  padding:7px 8px 7px 14px;border-radius:999px;font-weight:600;animation:entra .25s ease}
+.lista-nomes .remover{border:0;background:#fff;color:var(--vermelho);width:24px;height:24px;border-radius:50%;
+  cursor:pointer;font-weight:900;line-height:1}
+.lista-nomes .remover:hover{background:var(--vermelho);color:#fff}
+.vazia{color:var(--suave);background:#f7f7fc;border-radius:12px;padding:14px;margin:12px 0 0}
+@keyframes entra{from{opacity:0;transform:translateY(6px) scale(.95)}to{opacity:1;transform:none}}
+.roleta{background:linear-gradient(150deg,#241457,#4b21b8 55%,#7a2a8f);color:#fff;border-radius:16px;
+  padding:30px 18px;text-align:center;min-height:168px;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.roleta-rotulo{color:#d9d2ff;font-weight:600;letter-spacing:.4px;text-transform:uppercase;font-size:13px}
+.roleta-nome{font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1.1;word-break:break-word}
+.roleta.girando .roleta-nome{animation:pulso .16s infinite alternate}
+.roleta.venceu{outline:4px solid var(--acento)}
+@keyframes pulso{from{transform:scale(1);opacity:.75}to{transform:scale(1.06);opacity:1}}
+.opcoes{display:grid;gap:12px;margin:16px 0}
+.opcoes label{font-weight:600;color:var(--suave);display:grid;gap:6px}
+.opcoes input[type=number]{max-width:140px}
+.check{display:flex !important;grid-template-columns:none;align-items:flex-start;gap:10px;color:var(--texto) !important;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--primaria)}
+.btn-sortear{width:100%;font-size:20px;padding:17px;color:#2a1600;
+  background:linear-gradient(135deg,#ffd23f,var(--acento));box-shadow:0 12px 24px rgba(255,176,32,.35)}
+.resultado{margin-top:18px;background:#f2fff8;border:2px solid #b8ecd2;border-radius:16px;padding:16px;animation:entra .3s ease}
+.resultado h3{margin:0 0 10px}
+.lista-ganhadores{margin:0;padding-left:26px;font-size:19px;font-weight:800;display:grid;gap:6px}
+.acoes-resultado{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lista-historico{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-historico li{background:#f7f7fc;border:1px solid var(--borda);border-radius:12px;padding:12px 14px}
+.lista-historico .quando{color:var(--suave);font-size:13px}
+.lista-historico .quem{font-weight:800;margin-top:2px}
+.rodape{color:#cfd2ff;text-align:center;padding:14px 18px 34px}
+.rodape a{color:#ffd27a;font-weight:700}
+.rodape-nota{font-size:13px;color:#9aa0d8}
+.confetes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confete{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:cair linear forwards}
+@keyframes cair{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .badge-demo{margin-left:0}
+  .linha-adicionar{flex-direction:column}
+  .linha-adicionar .btn{width:100%}
+  .acoes-lista .btn{flex:1 1 45%;text-align:center;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .roleta.girando .roleta-nome,.lista-nomes li,.resultado{animation:none}
+  .confete{display:none}
+}
