@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteando Nomes — sorteio justo e divertido</title>
+  <meta name="description" content="Sorteie nomes com animação de roleta, vários ganhadores, histórico e opção de não repetir. Feito por Kauã Silva de Souza Levino.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="logo" aria-hidden="true">🎲</div>
+      <div>
+        <h1>Sorteando Nomes</h1>
+        <p>Sorteio justo, rápido e divertido — direto do navegador.</p>
+      </div>
+      <span class="badge-demo">100% no navegador · sem servidor</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Coluna da lista -->
+    <section class="card" aria-labelledby="titulo-lista">
+      <div class="card-head">
+        <h2 id="titulo-lista">👥 Participantes</h2>
+        <span class="contador" id="contador">0 nomes</span>
+      </div>
+
+      <form id="form-adicionar" class="linha-adicionar">
+        <label class="sr-only" for="input-nome">Nome do participante</label>
+        <input id="input-nome" type="text" placeholder="Digite um nome e aperte Enter" autocomplete="off" maxlength="60">
+        <button type="submit" class="btn btn-primario">Adicionar</button>
+      </form>
+
+      <details class="colar-lista">
+        <summary>Colar uma lista de nomes (um por linha)</summary>
+        <label class="sr-only" for="textarea-lista">Lista de nomes, um por linha</label>
+        <textarea id="textarea-lista" rows="5" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego"></textarea>
+        <button type="button" id="btn-colar" class="btn btn-secundario">Adicionar todos</button>
+      </details>
+
+      <div class="acoes-lista">
+        <label class="btn btn-secundario btn-arquivo" for="input-arquivo">📄 Importar .txt</label>
+        <input id="input-arquivo" type="file" accept=".txt,text/plain" hidden>
+        <button type="button" id="btn-exemplo" class="btn btn-secundario">Nomes de exemplo</button>
+        <button type="button" id="btn-embaralhar" class="btn btn-secundario">🔀 Embaralhar</button>
+        <button type="button" id="btn-limpar" class="btn btn-perigo">Limpar lista</button>
+      </div>
+
+      <p class="aviso" id="aviso-lista" role="status" aria-live="polite"></p>
+
+      <ul id="lista-nomes" class="lista-nomes"></ul>
+      <p id="lista-vazia" class="vazia">Nenhum nome ainda. Adicione participantes ou use os nomes de exemplo para testar. 🎈</p>
+    </section>
+
+    <!-- Coluna do sorteio -->
+    <section class="card card-sorteio" aria-labelledby="titulo-sorteio">
+      <div class="card-head">
+        <h2 id="titulo-sorteio">🏆 Sorteio</h2>
+      </div>
+
+      <div class="roleta" id="roleta" aria-live="polite">
+        <span class="roleta-rotulo">Quem vai ser sorteado?</span>
+        <span class="roleta-nome" id="roleta-nome">?</span>
+      </div>
+
+      <div class="opcoes">
+        <label for="qtd-ganhadores">Quantidade de ganhadores
+          <input id="qtd-ganhadores" type="number" min="1" max="100" value="1">
+        </label>
+        <label class="check">
+          <input id="nao-repetir" type="checkbox" checked>
+          Não repetir ganhadores (remove quem já ganhou da lista)
+        </label>
+      </div>
+
+      <button type="button" id="btn-sortear" class="btn btn-sortear">🎲 Sortear agora</button>
+      <p class="aviso" id="aviso-sorteio" role="status" aria-live="polite"></p>
+
+      <div id="resultado" class="resultado" hidden>
+        <h3>🎉 Resultado</h3>
+        <ol id="lista-ganhadores" class="lista-ganhadores"></ol>
+        <div class="acoes-resultado">
+          <button type="button" id="btn-copiar" class="btn btn-secundario">📋 Copiar resultado</button>
+          <button type="button" id="btn-compartilhar" class="btn btn-secundario">🔗 Compartilhar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <section class="card card-historico" aria-labelledby="titulo-historico">
+      <div class="card-head">
+        <h2 id="titulo-historico">🕘 Histórico de sorteios</h2>
+        <button type="button" id="btn-limpar-historico" class="btn btn-secundario btn-pequeno">Limpar histórico</button>
+      </div>
+      <ul id="lista-historico" class="lista-historico"></ul>
+      <p id="historico-vazio" class="vazia">Nenhum sorteio realizado ainda nesta sessão salva.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Feito por <strong>Kauã Silva de Souza Levino</strong> ·
+      <a href="https://github.com/kauaServ1d" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/kauã-silva-de-souza-levino-679a1b322" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p class="rodape-nota">A lista e o histórico ficam salvos apenas no seu navegador (localStorage).</p>
+  </footer>
+
+  <div id="confetes" class="confetes" aria-hidden="true"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
